@@ -1,6 +1,6 @@
 # app/services/payment_methods/bank_slip_payment.rb
 module PaymentMethods
-  class BankSlipPayment < ApplicationService
+  class BankSlipPayment < PaymentMethods::BasePaymentMethod
     def initialize(customer:)
       @customer = customer
     end

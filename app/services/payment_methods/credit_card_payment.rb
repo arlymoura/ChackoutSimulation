@@ -1,6 +1,6 @@
 # app/services/payment_methods/credit_card_payment.rb
 module PaymentMethods
-  class CreditCardPayment < ApplicationService
+  class CreditCardPayment < PaymentMethods::BasePaymentMethod
     def initialize(customer:)
       @customer = customer
     end
