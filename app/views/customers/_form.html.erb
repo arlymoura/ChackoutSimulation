@@ -9,7 +9,10 @@
 
     <div class="col-md-6">
       <%= f.label :payment_method_type, "Forma de Pagamento", class: "form-label" %>
-      <%= f.text_field :payment_method_type, class: "form-control", required: true %>
+      <%= f.select :payment_method_type,
+            options_for_select(PaymentMethodLoader.available_methods_for_select(customer), customer.payment_method_type),
+            { prompt: 'Selecione uma forma de pagamento' },
+            class: "form-select", required: true %>
     </div>
 
     <div class="col-md-3">
