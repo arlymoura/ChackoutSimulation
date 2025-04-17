@@ -72,3 +72,7 @@ group :test do
   gem "simplecov_json_formatter", "~> 0.1.4"
   gem "rails-controller-testing"
 end
+
+
+gem 'sidekiq'
+gem 'sidekiq-cron', require: 'sidekiq/cron/job'
