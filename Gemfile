@@ -70,4 +70,5 @@ group :test do
   gem "selenium-webdriver"
   gem "simplecov", "~> 0.21.2", require: false
   gem "simplecov_json_formatter", "~> 0.1.4"
+  gem "rails-controller-testing"
 end
