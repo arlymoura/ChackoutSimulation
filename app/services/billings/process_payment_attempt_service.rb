@@ -28,19 +28,21 @@ module Billings
 
     def failure_payment_method_not_found
       @payment_attempt.update!(status: :failed, error_message: "Método de pagamento não encontrado", attempted_at: Time.current)
+      @payment_attempt.invoice.update!(paid: false)
 
       failure(error: "Método de pagamento não encontrado")
     end
 
     def success_process_payment_attempt
       @payment_attempt.update!(status: :success, attempted_at: Time.current)
-      @payment_attempt.invoice.update!(paid: true)
+      @payment_attempt.invoice.update!(paid: true, paid_at: Time.current)
 
       success
     end
 
     def failure_process_payment_attempt
       @payment_attempt.update!(status: :failed, error_message: "Erro ao processar pagamento", attempted_at: Time.current)
+      @payment_attempt.invoice.update!(paid: false)
 
       failure(error: "Erro ao processar pagamento")
     end
