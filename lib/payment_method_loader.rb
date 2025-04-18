@@ -16,4 +16,10 @@ module PaymentMethodLoader
       [payment_method.name, payment_method.identifier]
     end
   end
+
+  def self.find_payment_method_by_customer(customer)
+    available_methods_by_customer(customer).find do |payment_method|
+      payment_method.identifier == customer.payment_method_type
+    end
+  end
 end
