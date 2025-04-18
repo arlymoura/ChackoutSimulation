@@ -7,3 +7,14 @@ retry_payment_job:
   cron: "0 8 * * *" # Todos os dias às 8h da manhã
   class: "RetryPaymentAttemptJob"
   queue: default
+
+# Para Testes local tudo roda de 2 em 2 minutos
+# daily_invoice_job:
+#   cron: "*/2 * * * *" # Todos os dias às 7h da manhã
+#   class: "GenerateBillingJob"
+#   queue: default
+
+# retry_payment_job:
+#   cron: "*/2 * * * *" # Todos os dias às 8h da manhã
+#   class: "RetryPaymentAttemptJob"
+#   queue: retry_payment_attempt
