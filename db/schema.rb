@@ -36,7 +36,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_17_225004) do
     t.integer "status", default: 0, null: false
     t.string "payment_method"
     t.text "error_message"
-    t.datetime "attempted_at", null: true
+    t.datetime "attempted_at"
     t.bigint "invoice_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
