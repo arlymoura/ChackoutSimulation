@@ -33,3 +33,10 @@ RSpec.configure do |config|
 
   config.include Request::JsonHelpers, type: :request
 end
+
+RSpec.configure do |config|
+  config.mock_with :rspec do |mocks|
+    mocks.verify_partial_doubles = true
+  end
+end
+
