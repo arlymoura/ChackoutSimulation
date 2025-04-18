@@ -1,7 +1,7 @@
 # app/jobs/process_payment_attempt_job.rb
 class ProcessPaymentAttemptJob
   include Sidekiq::Job
-  sidekiq_options queue: :payment_attempt, retry: false
+  sidekiq_options queue: :process_payment_attempt, retry: false
 
   def perform(payment_attempt_id)
     attempt = PaymentAttempt.find(payment_attempt_id)
