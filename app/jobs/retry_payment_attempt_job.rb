@@ -3,7 +3,7 @@ class RetryPaymentAttemptJob
   include Sidekiq::Job
   sidekiq_options queue: :retry_payment_attempt, retry: false
 
-  ATTEMPTS_LIMIT = 4
+  ATTEMPTS_LIMIT = 3
 
   def perform
     retry_invoices.find_each do |invoice|
@@ -17,7 +17,7 @@ class RetryPaymentAttemptJob
     Invoice.joins(:payment_attempts)
       .where(paid: false)
       .group('invoices.id')
-      .having('COUNT(payment_attempts.id) < ?', ATTEMPTS_LIMIT)
+      .having('COUNT(payment_attempts.id) <= ?', ATTEMPTS_LIMIT)
   end
 
   def create_logger_error(invoice, result)
