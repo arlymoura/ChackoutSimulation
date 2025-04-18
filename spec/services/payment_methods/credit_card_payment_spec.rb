@@ -14,7 +14,11 @@ RSpec.describe PaymentMethods::CreditCardPayment do
 
     context 'when an error occurs' do
       before do
-        allow_any_instance_of(described_class).to receive(:call).and_raise(StandardError.new("Erro simulado"))
+        allow(PaymentMethods::CreditCardPayment).to receive(:call).and_raise(StandardError.new("Erro simulado"))
+      end
+
+      after do
+        RSpec::Mocks.space.proxy_for(PaymentMethods::CreditCardPayment).reset
       end
 
       it 'raises the expected error' do

@@ -26,6 +26,10 @@ RSpec.describe Customers::DestroyService, type: :service do
         allow(customer).to receive_message_chain(:errors, :full_messages).and_return(["Erro interno ao remover o cliente."])
       end
 
+      after do
+        RSpec::Mocks.space.proxy_for(customer).reset
+      end
+
       it 'returns a failure result' do
         expect(service_response).to be_failure
       end
