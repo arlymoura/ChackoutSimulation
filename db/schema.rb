@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_16_160128) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_17_225004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,4 +21,31 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_16_160128) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  create_table "invoices", force: :cascade do |t|
+    t.date "due_date"
+    t.boolean "paid"
+    t.datetime "paid_at"
+    t.bigint "customer_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["customer_id"], name: "index_invoices_on_customer_id"
+  end
+
+  create_table "payment_attempts", force: :cascade do |t|
+    t.integer "status", default: 0, null: false
+    t.string "payment_method"
+    t.text "error_message"
+    t.datetime "attempted_at", null: true
+    t.bigint "invoice_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["attempted_at"], name: "index_payment_attempts_on_attempted_at"
+    t.index ["invoice_id"], name: "index_payment_attempts_on_invoice_id"
+    t.index ["payment_method"], name: "index_payment_attempts_on_payment_method"
+    t.index ["status"], name: "index_payment_attempts_on_status"
+  end
+
+  add_foreign_key "invoices", "customers"
+  add_foreign_key "payment_attempts", "invoices"
 end
