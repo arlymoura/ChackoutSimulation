@@ -3,7 +3,7 @@ class GenerateBillingJob
   include Sidekiq::Job
 
   def perform
-    customers.find_each do |customer|
+    customers.each do |customer|
       result = Billings::GenerateInvoiceForCustomerService.call(customer: customer)
 
       if result.success?
@@ -16,12 +16,22 @@ class GenerateBillingJob
     end
   end
 
-  def customers
-    Customer.where(due_day: Date.current.day)
-        .where.not(query_string, Date.current.month)
-  end
+  # This version of the method is more efficient, but from is a Postgres specific method
+  # def customers
+  #   Customer.includes(:invoice)
+  #       .where(due_day: Date.current.day)
+  #       .where.not(
+  #         "EXISTS (SELECT 1 FROM invoices WHERE invoices.customer_id = customers.id AND EXTRACT(MONTH FROM invoices.due_date) = ?)",
+  #          Date.current.month
+  #       )
+  # end
 
-  def query_string
-    "EXISTS (SELECT 1 FROM invoices WHERE invoices.customer_id = customers.id AND EXTRACT(MONTH FROM invoices.due_date) = ?)"
+  # This version of the method is less efficient, but more portable
+  def customers
+    Customer.includes(:invoices)
+        .where(due_day: Date.current.day)
+        .select do |customer|
+          customer.invoices.none? { |invoice| invoice.due_date&.month == Date.current.month }
+        end
   end
 end
