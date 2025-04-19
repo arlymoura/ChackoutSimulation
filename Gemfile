@@ -79,3 +79,5 @@ end
 
 gem 'sidekiq'
 gem 'sidekiq-cron', require: 'sidekiq/cron/job'
+
+gem "devise"

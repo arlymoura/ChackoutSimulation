@@ -2,9 +2,14 @@
 puts "Criando dados de teste para jobs de billing..."
 
 # Limpa dados antigos para testes
+User.destroy_all
 PaymentAttempt.destroy_all
 Invoice.destroy_all
 Customer.destroy_all
+
+# Creiação de Usuário
+User.create!(email: 'admin_demo@admin.com', password: '12345678'
+)
 
 # Data atual
 today = Date.current
