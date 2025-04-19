@@ -1,41 +1,59 @@
-default: &default
-  adapter: postgresql
-  encoding: unicode
-  # For details on connection pooling, see Rails configuration guide
-  # https://guides.rubyonrails.org/configuring.html#database-pooling
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  host: <%= ENV.fetch('DATABASE_HOST') { '127.0.0.1' } %>
+# PostgreSQL Configuration
+# default: &default
+#   # adapter: postgresql
+#   encoding: unicode
+#   # For details on connection pooling, see Rails configuration guide
+#   # https://guides.rubyonrails.org/configuring.html#database-pooling
+#   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+#   host: <%= ENV.fetch('DATABASE_HOST') { '127.0.0.1' } %>
 
 
+# development:
+#   <<: *default
+#   database: teste_ruby_arly_development
+
+#   username: <%= ENV.fetch('DATABASE_USERNAME') { 'postgres' } %>
+#   password: <%= ENV.fetch('DATABASE_PASSWORD') { 'password' } %>
+
+# test:
+#   <<: *default
+#   database: teste_ruby_arly_test
+
+#   username: <%= ENV.fetch('DATABASE_USERNAME') { 'postgres' } %>
+#   password: <%= ENV.fetch('DATABASE_PASSWORD') { 'password' } %>
+
+# production:
+#   primary: &primary_production
+#     <<: *default
+#     database: teste_ruby_arly_production
+#     username: teste_ruby_arly
+#     password: <%= ENV["TESTE_RUBY_ARLY_DATABASE_PASSWORD"] %>
+#   cache:
+#     <<: *primary_production
+#     database: teste_ruby_arly_production_cache
+#     migrations_paths: db/cache_migrate
+#   queue:
+#     <<: *primary_production
+#     database: teste_ruby_arly_production_queue
+#     migrations_paths: db/queue_migrate
+#   cable:
+#     <<: *primary_production
+#     database: teste_ruby_arly_production_cable
+#     migrations_paths: db/cable_migrate
+
+# SQLite3 Configuration
 development:
-  <<: *default
-  database: teste_ruby_arly_development
-
-  username: <%= ENV.fetch('DATABASE_USERNAME') { 'postgres' } %>
-  password: <%= ENV.fetch('DATABASE_PASSWORD') { 'password' } %>
-
+  adapter: sqlite3
+  database: db/development.sqlite3
+  pool: 5
+  timeout: 5000
 test:
-  <<: *default
-  database: teste_ruby_arly_test
-
-  username: <%= ENV.fetch('DATABASE_USERNAME') { 'postgres' } %>
-  password: <%= ENV.fetch('DATABASE_PASSWORD') { 'password' } %>
-
+  adapter: sqlite3
+  database: db/test.sqlite3
+  pool: 5
+  timeout: 5000
 production:
-  primary: &primary_production
-    <<: *default
-    database: teste_ruby_arly_production
-    username: teste_ruby_arly
-    password: <%= ENV["TESTE_RUBY_ARLY_DATABASE_PASSWORD"] %>
-  cache:
-    <<: *primary_production
-    database: teste_ruby_arly_production_cache
-    migrations_paths: db/cache_migrate
-  queue:
-    <<: *primary_production
-    database: teste_ruby_arly_production_queue
-    migrations_paths: db/queue_migrate
-  cable:
-    <<: *primary_production
-    database: teste_ruby_arly_production_cable
-    migrations_paths: db/cable_migrate
+  adapter: sqlite3
+  database: db/production.sqlite3
+  pool: 5
+  timeout: 5000
